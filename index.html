@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truck View Auto Mechanic Workshop | 24/7 Roadside Truck Repair Phoenix AZ</title>
+<meta name="description" content="24/7 emergency roadside service for trucks and semi-trucks within Phoenix, AZ. Tolleson based. Call +1 480-742-1915">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#122;padding-bottom:76px}
+header{background:#0b2340;color:#fff;padding:28px 18px;text-align:center}
+h1{margin:8px 0;font-size:32px}
+.badge{background:#d92323;display:inline-block;padding:8px 14px;border-radius:20px;font-weight:bold}
+.btn{display:block;text-align:center;padding:18px;margin:12px 18px;border-radius:12px;color:#fff;text-decoration:none;font-size:20px;font-weight:bold;border:0;width:calc(100% - 36px);cursor:pointer;box-sizing:border-box}
+.call{background:#d92323}.loc{background:#1677ff}.text{background:#fff;color:#0b2340;border:2px solid #0b2340}
+section{padding:20px 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px #0002}
+.shop{background:#fff;padding:16px;border-radius:12px;margin:12px 0}
+.shop a{color:#1677ff;font-weight:bold;text-decoration:none}
+.agree{display:block;margin:12px 18px;background:#fff;padding:14px;border-radius:12px;line-height:1.5}
+input[type=text],textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box;font-size:16px}
+canvas{background:#fff;border:2px dashed #999;border-radius:12px;width:100%;height:180px;touch-action:none}
+footer{background:#0b2340;color:#fff;text-align:center;padding:22px}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;display:flex;z-index:999;box-shadow:0 -2px 10px #0003}
+.bottom-bar a{flex:1;text-align:center;padding:18px 8px;color:#fff;text-decoration:none;font-size:19px;font-weight:bold}
+.bottom-call{background:#d92323}.bottom-text{background:#0b2340}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr}.btn,.agree{max-width:600px;margin:12px auto}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="badge">24/7 EMERGENCY ROADSIDE SERVICE</div>
+<h1>Truck Broken Down in Phoenix?</h1>
+<p>We Come To You - Trucks &amp; Semi-Trucks Within Phoenix, AZ</p>
+<p><b>Truck View Auto Mechanic Workshop</b><br>2804 S. 100th Dr, Tolleson, AZ 85353</p>
+</header>
+
+<a class="btn call" href="tel:+14807421915">CALL NOW<br>+1 480-742-1915</a>
+
+<label class="agree">
+<input type="checkbox" id="agree">
+I agree to share my location and be contacted by Truck View Auto Mechanic Workshop about roadside service. I understand a call-out fee may apply and will be confirmed before work starts.
+</label>
+
+<button class="btn loc" onclick="sendLocation()">SEND MY LOCATION</button>
+<a class="btn text" href="sms:+14807421915?&body=Hello%20Truck%20View%2C%20my%20truck%20broke%20down.%20I%20need%20roadside%20service.">TEXT US</a>
+
+<section>
+<h2>Roadside &amp; Workshop Services</h2>
+<div class="grid">
+<div class="card">🚨 Emergency Roadside Service</div>
+<div class="card">🛞 Tire Change &amp; Repair</div>
+<div class="card">🔋 Jump Start &amp; Battery</div>
+<div class="card">🛑 Brake &amp; Air System</div>
+<div class="card">🔧 Diesel Engine Repair</div>
+<div class="card">⛽ Fuel Delivery</div>
+<div class="card">🔑 Lockout Service</div>
+<div class="card">🚛 Trailer Repair</div>
+<div class="card">✅ Full Truck Inspection</div>
+</div>
+</section>
+
+<section>
+<h2>Driver Repair Agreement</h2>
+<p>Fill and sign before work starts. Then tap Send Agreement to text it to Truck View.</p>
+<input type="text" id="dname" placeholder="Driver Name">
+<input type="text" id="dphone" placeholder="Driver Phone">
+<input type="text" id="truck" placeholder="Truck Make / Model / Plate / Unit #">
+<textarea id="problem" placeholder="Problem reported"></textarea>
+<input type="text" id="amount" placeholder="Total authorized up to $">
+<label class="agree" style="margin:12px 0">
+<input type="checkbox" id="repairAgree">
+I authorize Truck View to inspect and repair my truck up to the amount above. I understand extra faults will be confirmed with me before extra work, and payment is due on completion.
+</label>
+<p><b>Sign with your finger:</b></p>
+<canvas id="sign"></canvas>
+<button class="btn text" onclick="clearSign()">CLEAR SIGNATURE</button>
+<button class="btn loc" onclick="sendAgreement()">SEND AGREEMENT BY TEXT</button>
+</section>
+
+<section>
+<h2>Outside Phoenix? Nearest Workshop</h2>
+<p>Call us first and we will direct you, or contact a shop in your direction:</p>
+<div id="shops"></div>
+<a class="btn loc" href="https://www.google.com/maps/search/semi+truck+repair+near+me" target="_blank">FIND TRUCK REPAIR NEAR ME</a>
+</section>
+
+<footer>
+<b>Truck View Auto Mechanic Workshop</b><br>
+2804 S. 100th Dr, Tolleson, AZ 85353<br>
+<a style="color:#fff" href="tel:+14807421915">+1 480-742-1915</a> - Open 24/7
+</footer>
+
+<script>
+const shops=[
+["Casa Grande - Fast Fleet Mobile Truck Repair","+18889665696"],
+["Eloy / Casa Grande - Midway Diesel","+15202510931"],
+["Tucson - Mega Diesel Truck Repair","+15208093613"],
+["Flagstaff - Rocky Mountain Truck Centers","+19282757222"],
+["Flagstaff - Mountain Tech Mobile Diesel","+19283264480"],
+["Quartzsite - Love's Truck Care","+19289278570"],
+["Ehrenberg - Boss Truck Shop","+19282168014"],
+["Yuma - Yuma Mobile Truck Repair","+19284925273"]
+];
+document.getElementById("shops").innerHTML=shops.map(s=>
+`<div class="shop"><b>${s[0]}</b><br><a href="tel:${s[1]}">Call ${s[1]}</a></div>`).join("");
+
+function sendLocation(){
+ if(!document.getElementById("agree").checked){alert("Please tick the agreement box first.");return;}
+ if(!navigator.geolocation){alert("Location not supported. Please call us.");return;}
+ navigator.geolocation.getCurrentPosition(p=>{
+  const link=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;
+  const msg=encodeURIComponent("Hello Truck View, my truck broke down. I agree to share my location. My location: "+link);
+  window.location.href=`sms:+14807421915?&body=${msg}`;
+ },()=>alert("Please allow location, or call +1 480-742-1915"));
+}
+
+const canvas=document.getElementById("sign"),ctx=canvas.getContext("2d");
+let drawing=false;
+function resize(){canvas.width=canvas.offsetWidth;canvas.height=180;ctx.lineWidth=3;ctx.lineCap="round";}
+resize();
+function pos(e){const r=canvas.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+canvas.addEventListener("touchstart",e=>{drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault();});
+canvas.addEventListener("touchmove",e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault();});
+canvas.addEventListener("touchend",()=>drawing=false);
+canvas.addEventListener("mousedown",e=>{drawing=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+canvas.addEventListener("mousemove",e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+canvas.addEventListener("mouseup",()=>drawing=false);
+function clearSign(){ctx.clearRect(0,0,canvas.width,canvas.height);}
+
+function sendAgreement(){
+ if(!document.getElementById("repairAgree").checked){alert("Please tick the repair agreement box.");return;}
+ const msg=encodeURIComponent(
+`TRUCK VIEW REPAIR AGREEMENT
+Name: ${dname.value}
+Phone: ${dphone.value}
+Truck: ${truck.value}
+Problem: ${problem.value}
+Authorized up to: $${amount.value}
+I agree to the repair terms and I have signed on the website.`);
+ window.location.href=`sms:+14807421915?&body=${msg}`;
+}
+</script>
+
+<div class="bottom-bar">
+<a class="bottom-call" href="tel:+14807421915">📞 CALL NOW</a>
+<a class="bottom-text" href="sms:+14807421915?&body=Hello%20Truck%20View%2C%20my%20truck%20broke%20down.%20I%20need%20roadside%20service.">💬 TEXT US</a>
+</div>
+
+</body>
+</html>
