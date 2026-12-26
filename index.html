@@ -86,6 +86,13 @@ I authorize Truck View to inspect and repair my truck up to the amount above. I 
 <a class="btn loc" href="https://www.google.com/maps/search/semi+truck+repair+near+me" target="_blank">FIND TRUCK REPAIR NEAR ME</a>
 </section>
 
+<section>
+<h2>Find Our Workshop</h2>
+<p><b>Truck View Auto Mechanic Workshop</b><br>2804 S. 100th Dr, Tolleson, AZ 85353</p>
+<iframe src="https://www.google.com/maps?q=2804+S.+100th+Dr,+Tolleson,+AZ+85353&output=embed" width="100%" height="350" style="border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
+<a class="btn loc" href="https://www.google.com/maps/dir/?api=1&destination=2804+S.+100th+Dr,+Tolleson,+AZ+85353" target="_blank">GET DIRECTIONS TO WORKSHOP</a>
+</section>
+
 <footer>
 <b>Truck View Auto Mechanic Workshop</b><br>
 2804 S. 100th Dr, Tolleson, AZ 85353<br>
@@ -103,8 +110,7 @@ const shops=[
 ["Ehrenberg - Boss Truck Shop","+19282168014"],
 ["Yuma - Yuma Mobile Truck Repair","+19284925273"]
 ];
-document.getElementById("shops").innerHTML=shops.map(s=>
-`<div class="shop"><b>${s[0]}</b><br><a href="tel:${s[1]}">Call ${s[1]}</a></div>`).join("");
+document.getElementById("shops").innerHTML=shops.map(s=>`<div class="shop"><b>${s[0]}</b><br><a href="tel:${s[1]}">Call ${s[1]}</a></div>`).join("");
 
 function sendLocation(){
  if(!document.getElementById("agree").checked){alert("Please tick the agreement box first.");return;}
@@ -131,14 +137,7 @@ function clearSign(){ctx.clearRect(0,0,canvas.width,canvas.height);}
 
 function sendAgreement(){
  if(!document.getElementById("repairAgree").checked){alert("Please tick the repair agreement box.");return;}
- const msg=encodeURIComponent(
-`TRUCK VIEW REPAIR AGREEMENT
-Name: ${dname.value}
-Phone: ${dphone.value}
-Truck: ${truck.value}
-Problem: ${problem.value}
-Authorized up to: $${amount.value}
-I agree to the repair terms and I have signed on the website.`);
+ const msg=encodeURIComponent(`TRUCK VIEW REPAIR AGREEMENT\nName: ${dname.value}\nPhone: ${dphone.value}\nTruck: ${truck.value}\nProblem: ${problem.value}\nAuthorized up to: $${amount.value}\nI agree to the repair terms and I have signed on the website.`);
  window.location.href=`sms:+14807421915?&body=${msg}`;
 }
 </script>
