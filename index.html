@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Truck View Auto Mechanic Workshop | 24/7 Roadside Truck Repair Phoenix AZ</title>
+<title>Truck Auto Work View | 24/7 Roadside Truck Repair Phoenix AZ</title>
 <meta name="description" content="24/7 emergency roadside service for trucks and semi-trucks within Phoenix, AZ. Tolleson based. Call +1 480-742-1915">
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#122;padding-bottom:76px}
 header{background:#0b2340;color:#fff;padding:28px 18px;text-align:center}
 h1{margin:8px 0;font-size:32px}
-.badge{background:#d92323;display:inline-block;padding:8px 14px;border-radius:20px;font-weight:bold}
+.badge{background:#d92323;display:inline-block;padding:8px 14px;border-radius:20px;font-weight:bold;margin-top:14px}
+.logo{width:190px;max-width:75%;background:#fff;border-radius:16px;padding:8px}
+.hero{width:100%;display:block;max-height:420px;object-fit:cover}
 .btn{display:block;text-align:center;padding:18px;margin:12px 18px;border-radius:12px;color:#fff;text-decoration:none;font-size:20px;font-weight:bold;border:0;width:calc(100% - 36px);cursor:pointer;box-sizing:border-box}
 .call{background:#d92323}.loc{background:#1677ff}.text{background:#fff;color:#0b2340;border:2px solid #0b2340}
 section{padding:20px 18px}
@@ -30,21 +32,24 @@ footer{background:#0b2340;color:#fff;text-align:center;padding:22px}
 <body>
 
 <header>
+<img class="logo" src="logo.png" alt="Truck Auto Work View Logo"><br>
 <div class="badge">24/7 EMERGENCY ROADSIDE SERVICE</div>
 <h1>Truck Broken Down in Phoenix?</h1>
 <p>We Come To You - Trucks &amp; Semi-Trucks Within Phoenix, AZ</p>
-<p><b>Truck View Auto Mechanic Workshop</b><br>2804 S. 100th Dr, Tolleson, AZ 85353</p>
+<p><b>Truck Auto Work View</b><br>2804 S. 100th Dr, Tolleson, AZ 85353</p>
 </header>
+
+<img class="hero" src="hero.jpg" alt="Mechanic fixing a semi-truck roadside in Arizona">
 
 <a class="btn call" href="tel:+14807421915">CALL NOW<br>+1 480-742-1915</a>
 
 <label class="agree">
 <input type="checkbox" id="agree">
-I agree to share my location and be contacted by Truck View Auto Mechanic Workshop about roadside service. I understand a call-out fee may apply and will be confirmed before work starts.
+I agree to share my location and be contacted by Truck Auto Work View about roadside service. I understand a call-out fee may apply and will be confirmed before work starts.
 </label>
 
 <button class="btn loc" onclick="sendLocation()">SEND MY LOCATION</button>
-<a class="btn text" href="sms:+14807421915?&body=Hello%20Truck%20View%2C%20my%20truck%20broke%20down.%20I%20need%20roadside%20service.">TEXT US</a>
+<a class="btn text" href="sms:+14807421915?&body=Hello%20Truck%20Auto%20Work%20View%2C%20my%20truck%20broke%20down.%20I%20need%20roadside%20service.">TEXT US</a>
 
 <section>
 <h2>Roadside &amp; Workshop Services</h2>
@@ -63,7 +68,7 @@ I agree to share my location and be contacted by Truck View Auto Mechanic Worksh
 
 <section>
 <h2>Driver Repair Agreement</h2>
-<p>Fill and sign before work starts. Then tap Send Agreement to text it to Truck View.</p>
+<p>Fill and sign before work starts. Then tap Send Agreement to text it to Truck Auto Work View.</p>
 <input type="text" id="dname" placeholder="Driver Name">
 <input type="text" id="dphone" placeholder="Driver Phone">
 <input type="text" id="truck" placeholder="Truck Make / Model / Plate / Unit #">
@@ -71,7 +76,7 @@ I agree to share my location and be contacted by Truck View Auto Mechanic Worksh
 <input type="text" id="amount" placeholder="Total authorized up to $">
 <label class="agree" style="margin:12px 0">
 <input type="checkbox" id="repairAgree">
-I authorize Truck View to inspect and repair my truck up to the amount above. I understand extra faults will be confirmed with me before extra work, and payment is due on completion.
+I authorize Truck Auto Work View to inspect and repair my truck up to the amount above. I understand extra faults will be confirmed with me before extra work, and payment is due on completion.
 </label>
 <p><b>Sign with your finger:</b></p>
 <canvas id="sign"></canvas>
@@ -88,13 +93,14 @@ I authorize Truck View to inspect and repair my truck up to the amount above. I 
 
 <section>
 <h2>Find Our Workshop</h2>
-<p><b>Truck View Auto Mechanic Workshop</b><br>2804 S. 100th Dr, Tolleson, AZ 85353</p>
+<p><b>Truck Auto Work View</b><br>2804 S. 100th Dr, Tolleson, AZ 85353</p>
 <iframe src="https://www.google.com/maps?q=2804+S.+100th+Dr,+Tolleson,+AZ+85353&output=embed" width="100%" height="350" style="border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe>
 <a class="btn loc" href="https://www.google.com/maps/dir/?api=1&destination=2804+S.+100th+Dr,+Tolleson,+AZ+85353" target="_blank">GET DIRECTIONS TO WORKSHOP</a>
 </section>
 
 <footer>
-<b>Truck View Auto Mechanic Workshop</b><br>
+<img class="logo" src="logo.png" alt="Truck Auto Work View Logo" style="width:130px"><br><br>
+<b>Truck Auto Work View</b><br>
 2804 S. 100th Dr, Tolleson, AZ 85353<br>
 <a style="color:#fff" href="tel:+14807421915">+1 480-742-1915</a> - Open 24/7
 </footer>
@@ -117,7 +123,7 @@ function sendLocation(){
  if(!navigator.geolocation){alert("Location not supported. Please call us.");return;}
  navigator.geolocation.getCurrentPosition(p=>{
   const link=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;
-  const msg=encodeURIComponent("Hello Truck View, my truck broke down. I agree to share my location. My location: "+link);
+  const msg=encodeURIComponent("Hello Truck Auto Work View, my truck broke down. I agree to share my location. My location: "+link);
   window.location.href=`sms:+14807421915?&body=${msg}`;
  },()=>alert("Please allow location, or call +1 480-742-1915"));
 }
@@ -137,14 +143,14 @@ function clearSign(){ctx.clearRect(0,0,canvas.width,canvas.height);}
 
 function sendAgreement(){
  if(!document.getElementById("repairAgree").checked){alert("Please tick the repair agreement box.");return;}
- const msg=encodeURIComponent(`TRUCK VIEW REPAIR AGREEMENT\nName: ${dname.value}\nPhone: ${dphone.value}\nTruck: ${truck.value}\nProblem: ${problem.value}\nAuthorized up to: $${amount.value}\nI agree to the repair terms and I have signed on the website.`);
+ const msg=encodeURIComponent(`TRUCK AUTO WORK VIEW REPAIR AGREEMENT\nName: ${dname.value}\nPhone: ${dphone.value}\nTruck: ${truck.value}\nProblem: ${problem.value}\nAuthorized up to: $${amount.value}\nI agree to the repair terms and I have signed on the website.`);
  window.location.href=`sms:+14807421915?&body=${msg}`;
 }
 </script>
 
 <div class="bottom-bar">
 <a class="bottom-call" href="tel:+14807421915">📞 CALL NOW</a>
-<a class="bottom-text" href="sms:+14807421915?&body=Hello%20Truck%20View%2C%20my%20truck%20broke%20down.%20I%20need%20roadside%20service.">💬 TEXT US</a>
+<a class="bottom-text" href="sms:+14807421915?&body=Hello%20Truck%20Auto%20Work%20View%2C%20my%20truck%20broke%20down.%20I%20need%20roadside%20service.">💬 TEXT US</a>
 </div>
 
 </body>
